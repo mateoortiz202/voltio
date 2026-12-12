@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voltio · bebida energética de maracuyá, mora y limón (marca ficticia)</title>
+<meta name="description" content="Voltio es una bebida energética colombiana ficticia en tres sabores: Rayo (maracuyá), Trueno (mora) y Brisa (limón y hierbabuena). 250 ml y 80 mg de cafeína por lata. Página de demostración.">
+<meta property="og:title" content="Voltio · tres sabores, una lata">
+<meta property="og:description" content="Maracuyá, mora o limón con hierbabuena. Marca ficticia para demostración.">
+<!-- La imagen para compartir necesita la dirección completa; ajustarla si la página se publica en otra dirección -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mateoortiz202.github.io/voltio/">
+<meta property="og:image" content="https://mateoortiz202.github.io/voltio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lata de Voltio sabor Trueno con moras y hojas alrededor">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0C0B0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0B0A'/%3E%3Cpath d='M18 3 7 18h7l-3 11 12-16h-7l3-10z' fill='%23F8D645'/%3E%3C/svg%3E">
+<link rel="preload" href="vendor/fuentes/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="cargando">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-rayo" viewBox="0 0 24 32"><path d="M14 0 1 18h8L6 32 23 12h-9l4-12z"/></symbol>
+</svg>
+
+<!-- Mundo del sabor (fondo), la lata 3D y el croquis eléctrico -->
+<div id="mundo" aria-hidden="true"><div id="velo"></div></div>
+<canvas id="lienzo3d" aria-hidden="true"></canvas>
+<canvas id="lata2d" aria-hidden="true" hidden></canvas>
+<canvas id="croquis" aria-hidden="true"></canvas>
+
+<header class="cabecera">
+  <a class="logo" href="#inicio" aria-label="Voltio, inicio"><svg><use href="#i-rayo"/></svg>VOLTIO</a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#sabores">Sabores</a><a href="#carga">Qué tiene</a><a href="#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton" href="#comprar">Dónde comprar</a>
+</header>
+
+<main>
+  <!-- 1. INICIO: el rayo dibuja la lata y la carga -->
+  <section id="inicio" class="inicio">
+    <h1 class="gigante detras" aria-label="Voltio"><span aria-hidden="true">VOLTIO</span></h1>
+    <div class="ancla ancla-inicio" data-orbita="0.55" data-fondo="0.55" data-giro="0" aria-hidden="true"></div>
+    <div class="arrastre" aria-hidden="true"></div>
+    <div class="inicio-pie encima">
+      <p class="inicio-texto">Bebida energética colombiana de <strong>maracuyá</strong>, <strong>mora</strong> o <strong>limón con hierbabuena</strong>. Lata de 250 ml con 80 mg de cafeína.</p>
+      <p class="pista"><span class="pista-raton">Mueve el mouse o arrastra la lata</span><span class="pista-tactil">Desliza la lata de lado para girarla</span></p>
+    </div>
+  </section>
+
+  <!-- 2. SABORES: pilas que cambian la piel de la lata -->
+  <section id="sabores" class="sabores" aria-labelledby="t-sabores">
+    <h2 id="t-sabores" class="visual-oculto">Sabores</h2>
+    <div class="sabor-nombre encima" aria-live="polite"><span class="rodillo" id="nombreSabor">RAYO</span></div>
+    <div class="sabor-fruta encima"><span class="rodillo" id="frutaSabor">maracuyá</span></div>
+    <div class="ancla ancla-sabores" data-orbita="1" data-fondo="1" data-giro="0.12" aria-hidden="true"></div>
+    <div class="sabor-panel encima">
+      <div class="pilas" role="radiogroup" aria-label="Elige un sabor">
+        <!-- se llenan desde app.js -->
+      </div>
+      <p class="sabor-desc" id="descSabor"></p>
+    </div>
+  </section>
+
+  <!-- 3. CARGA: medidor tipo voltímetro ligado al scroll -->
+  <section id="carga" class="carga" aria-labelledby="t-carga">
+    <div class="carga-fija">
+      <div class="medidor">
+        <h2 id="t-carga" class="medidor-titulo">Qué tiene una lata</h2>
+        <svg class="dial" viewBox="0 0 220 128" aria-hidden="true">
+          <path class="dial-arco" d="M20 112 A90 90 0 0 1 200 112"/>
+          <path class="dial-lleno" id="dialLleno" d="M20 112 A90 90 0 0 1 200 112"/>
+          <g id="dialMarcas"></g>
+          <g id="aguja" class="aguja"><line x1="110" y1="112" x2="110" y2="34"/><circle cx="110" cy="112" r="6"/></g>
+          <text x="110" y="96" class="dial-v">V</text>
+        </svg>
+        <p class="pantalla" aria-hidden="true"><span id="pantallaNombre">Carga</span><b id="pantallaValor">0 %</b></p>
+        <dl class="lecturas" id="lecturas"></dl>
+        <p class="lectura-ingredientes"><span>Ingredientes</span> <span id="ingredientes"></span></p>
+        <p class="nota-ejemplo">Por lata de 250 ml. Valores de ejemplo de una marca ficticia; una bebida real lleva la tabla nutricional aprobada por el Invima.</p>
+      </div>
+      <div class="texto-carga detras">
+        <p class="abierto" id="textoAbierto">Una lata tiene 80 mg de cafeína, más o menos lo de una taza grande de café colado. Alcanza para la tarde larga, el turno de noche o la subida a Las Palmas en bici.</p>
+        <div class="ancla ancla-carga" data-orbita="0" data-fondo="0.22" data-giro="0.35" data-barrido="1" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DÓNDE COMPRAR (sobria) -->
+  <section id="comprar" class="sobria comprar" aria-labelledby="t-comprar">
+    <div class="sobria-cabeza">
+      <h2 id="t-comprar">Dónde comprar</h2>
+      <div class="ancla ancla-lado" data-pegada="1" data-orbita="0" data-fondo="0" data-giro="0.2" data-rotz="-0.22" aria-hidden="true"></div>
+    </div>
+    <div class="sobria-cuerpo encima">
+      <p class="sobria-intro">Fría en estas tiendas de Medellín y el Valle de Aburrá. Lata de 250 ml a $6.500 (precio de ejemplo).</p>
+      <ul class="tiendas">
+        <li><b>Tienda Doña Rocío</b><span>Laureles, por el Primer Parque</span><span>Lun a sáb, 7 a. m. a 9 p. m.</span></li>
+        <li><b>Minimercado La Loma</b><span>Belén, La Mota</span><span>Todos los días, 8 a. m. a 10 p. m.</span></li>
+        <li><b>Surtifrutas El Parque</b><span>Envigado, parque principal</span><span>Lun a dom, 6 a. m. a 8 p. m.</span></li>
+        <li><b>La Esquina de Provenza</b><span>El Poblado, Provenza</span><span>Mié a dom, 11 a. m. a 1 a. m.</span></li>
+        <li><b>Cafetería Junín 52</b><span>Centro, pasaje Junín</span><span>Lun a sáb, 6 a. m. a 7 p. m.</span></li>
+      </ul>
+      <p class="aclara">Las tiendas también son ficticias: es una página de demostración.</p>
+    </div>
+  </section>
+
+  <!-- 5. PREGUNTAS (sobria) -->
+  <section id="preguntas" class="sobria preguntas" aria-labelledby="t-preguntas">
+    <div class="sobria-cabeza">
+      <h2 id="t-preguntas">Preguntas</h2>
+      <div class="ancla ancla-lado" data-pegada="1" data-orbita="0" data-fondo="0" data-giro="0.2" data-rotz="0.18" aria-hidden="true"></div>
+    </div>
+    <div class="sobria-cuerpo encima">
+      <details><summary><svg aria-hidden="true"><use href="#i-rayo"/></svg>¿Cuánta cafeína tiene una lata?</summary><p>80 mg en 250 ml. Es un valor típico de las bebidas energéticas de ese tamaño y se parece a una taza grande de café filtrado. Aquí es un valor de ejemplo.</p></details>
+      <details><summary><svg aria-hidden="true"><use href="#i-rayo"/></svg>¿Cuántas me puedo tomar al día?</summary><p>La Autoridad Europea de Seguridad Alimentaria pone el límite para un adulto sano en 400 mg de cafeína al día, sumando café, té, gaseosas y todo lo demás. Una lata al día deja margen para el tinto de la mañana.</p></details>
+      <details><summary><svg aria-hidden="true"><use href="#i-rayo"/></svg>¿Se puede mezclar con licor?</summary><p>No. La cafeína tapa la sensación de borrachera y uno termina tomando más de la cuenta. Voltio va sola o con hielo.</p></details>
+      <details><summary><svg aria-hidden="true"><use href="#i-rayo"/></svg>¿Por qué no es para menores ni embarazadas?</summary><p>Los niños, los adolescentes y las mujeres embarazadas o lactando toleran menos la cafeína. Por eso las etiquetas de estas bebidas lo advierten, y la nuestra también.</p></details>
+      <details><summary><svg aria-hidden="true"><use href="#i-rayo"/></svg>¿De dónde salen los sabores?</summary><p>Rayo lleva pulpa de maracuyá, Trueno mora de Castilla y Brisa limón Tahití con hierbabuena. Son las frutas que uno encuentra en cualquier plaza de mercado de Medellín.</p></details>
+      <details><summary><svg aria-hidden="true"><use href="#i-rayo"/></svg>¿Voltio existe?</summary><p>No. Es una marca inventada para mostrar cómo se puede presentar un producto en una página web: la lata es 3D y se puede girar.</p></details>
+    </div>
+  </section>
+
+  <!-- AVISO RESPONSABLE Y PIE -->
+  <footer class="pie">
+    <div class="aviso encima" role="note">
+      <svg aria-hidden="true"><use href="#i-rayo"/></svg>
+      <p><b>Alto contenido de cafeína (80 mg por lata).</b> No recomendado para menores de edad, mujeres embarazadas ni personas sensibles a la cafeína. No mezclar con bebidas alcohólicas. Consumir con moderación.</p>
+    </div>
+    <div class="pie-marca">
+      <p class="gigante detras pie-gigante" aria-hidden="true"><span>VOLTIO</span></p>
+      <div class="ancla ancla-pie" data-pegada="1" data-orbita="0" data-fondo="0.3" data-giro="0" aria-hidden="true"></div>
+      <canvas id="chispas" aria-hidden="true"></canvas>
+    </div>
+    <div class="pie-nota encima">
+      <p>Marca ficticia para demostración.</p>
+      <p>Página hecha en Medellín. Las imágenes de la etiqueta y los paisajes fueron generadas para esta demo.</p>
+    </div>
+  </footer>
+</main>
+
+<noscript><style>.cargando .inicio-pie,.cargando .cabecera{opacity:1}</style></noscript>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

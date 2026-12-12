@@ -1,0 +1,50 @@
+[
+ {
+  "archivo": "assets/piezas/brisa-1.webp",
+  "area": 48191,
+  "ancho": 257,
+  "alto": 256
+ },
+ {
+  "archivo": "assets/piezas/brisa-2.webp",
+  "area": 48181,
+  "ancho": 257,
+  "alto": 259
+ },
+ {
+  "archivo": "assets/piezas/brisa-3.webp",
+  "area": 47783,
+  "ancho": 255,
+  "alto": 257
+ },
+ {
+  "archivo": "assets/piezas/brisa-4.webp",
+  "area": 28858,
+  "ancho": 267,
+  "alto": 214
+ },
+ {
+  "archivo": "assets/piezas/brisa-5.webp",
+  "area": 25514,
+  "ancho": 222,
+  "alto": 226
+ },
+ {
+  "archivo": "assets/piezas/brisa-6.webp",
+  "area": 23652,
+  "ancho": 191,
+  "alto": 199
+ },
+ {
+  "archivo": "assets/piezas/brisa-7.webp",
+  "area": 23274,
+  "ancho": 185,
+  "alto": 201
+ },
+ {
+  "archivo": "assets/piezas/brisa-8.webp",
+  "area": 23242,
+  "ancho": 193,
+  "alto": 194
+ }
+]

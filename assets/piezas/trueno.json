@@ -1,0 +1,44 @@
+[
+ {
+  "archivo": "assets/piezas/trueno-1.webp",
+  "area": 37793,
+  "ancho": 290,
+  "alto": 283
+ },
+ {
+  "archivo": "assets/piezas/trueno-2.webp",
+  "area": 29899,
+  "ancho": 229,
+  "alto": 232
+ },
+ {
+  "archivo": "assets/piezas/trueno-3.webp",
+  "area": 29633,
+  "ancho": 227,
+  "alto": 235
+ },
+ {
+  "archivo": "assets/piezas/trueno-4.webp",
+  "area": 15497,
+  "ancho": 152,
+  "alto": 163
+ },
+ {
+  "archivo": "assets/piezas/trueno-5.webp",
+  "area": 15198,
+  "ancho": 151,
+  "alto": 161
+ },
+ {
+  "archivo": "assets/piezas/trueno-6.webp",
+  "area": 15140,
+  "ancho": 153,
+  "alto": 160
+ },
+ {
+  "archivo": "assets/piezas/trueno-7.webp",
+  "area": 15126,
+  "ancho": 148,
+  "alto": 165
+ }
+]

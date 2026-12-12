@@ -1,0 +1,6 @@
+assets/originales/
+# respaldos que la página no necesita (usa los .webp) y fotos fuente del recorte de ingredientes
+assets/etiqueta-*.png
+assets/fondo-*.jpg
+assets/salpicadura-1.png
+assets/ingredientes-*.jpg
